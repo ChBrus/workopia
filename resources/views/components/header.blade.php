@@ -14,25 +14,34 @@
                 All Jobs
             </x-nav-link>
 
-            <x-nav-link url="/jobs/saved">
-                Saved Jobs
-            </x-nav-link>
+            @auth
 
-            <x-nav-link url="/login">
-                Login
-            </x-nav-link>
+                <x-nav-link url="/jobs/saved">
+                    Saved Jobs
+                </x-nav-link>
 
-            <x-nav-link url="/register">
-                Register
-            </x-nav-link>
+                <x-nav-link url="/dashboard" icon="gauge">
+                    Dashboard
+                </x-nav-link>
 
-            <x-nav-link url="/dashboard" icon="gauge">
-                Dashboard
-            </x-nav-link>
+                <x-logout-button />
 
-            <x-button-link url="/jobs/create" icon="edit">
-                Create Job
-            </x-button-link>
+                <x-button-link url="/jobs/create" icon="edit">
+                    Create Job
+                </x-button-link>
+
+            @else
+
+                <x-nav-link url="/login">
+                    Login
+                </x-nav-link>
+
+                <x-nav-link url="/register">
+                    Register
+                </x-nav-link>    
+
+            @endauth
+
         </nav>
         <button
             id="hamburger"
@@ -54,24 +63,33 @@
             All Jobs
         </x-nav-link>
 
-        <x-nav-link url="/jobs/saved" :mobile="true">
-            Saved Jobs
-        </x-nav-link>
+        @auth
 
-        <x-nav-link url="/login" :mobile="true">
-            Login
-        </x-nav-link>
+            <x-nav-link url="/jobs/saved" :mobile="true">
+                Saved Jobs
+            </x-nav-link>
 
-        <x-nav-link url="/register" :mobile="true">
-            Register
-        </x-nav-link>
+            <x-nav-link url="/dashboard" icon="gauge" :mobile="true">
+                Dashboard
+            </x-nav-link>
 
-        <x-nav-link url="/dashboard" icon="gauge" :mobile="true">
-            Dashboard
-        </x-nav-link>
+            <x-logout-button />
+            <div class="pt-2"></div>
 
-        <x-button-link url="/jobs/create" icon="edit" :block="true">
-            Create Job
-        </x-button-link>
+            <x-button-link url="/jobs/create" icon="edit" :block="true">
+                Create Job
+            </x-button-link>
+
+        @else
+        
+            <x-nav-link url="/login" :mobile="true">
+                Login
+            </x-nav-link>
+
+            <x-nav-link url="/register" :mobile="true">
+                Register
+            </x-nav-link>
+
+        @endauth
     </nav>
 </header>
