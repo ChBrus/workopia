@@ -12,6 +12,16 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Job Routes
 Route::resource('jobs', JobController::class);
+/*
+* 1. Auth middleware on only [create, edit, update, destroy] routes
+Route::resource('jobs', JobController::class)
+    ->middleware('auth')
+    ->only(['create', 'edit', 'update', 'destroy']);
+
+* 2. Excepting [create, edit, update, destroy] routes
+Route::resource('jobs', JobController::class)
+    ->except(['create', 'edit', 'update', 'destroy']);
+*/
 
 // Register routes
 Route::get('/register', [RegisterController::class, 'register'])
