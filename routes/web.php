@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\HomeController;
@@ -21,7 +22,6 @@ Route::resource('jobs', JobController::class)
 Route::resource('jobs', JobController::class)
     ->except(['create', 'edit', 'update', 'destroy']);
 
-
 Route::middleware('guest')->group(function() {
     // Register routes
     Route::get('/register', [RegisterController::class, 'register'])
@@ -32,6 +32,11 @@ Route::middleware('guest')->group(function() {
     // Login routes
     Route::get('/login', [LoginController::class, 'login'])->name('login');
     Route::post('/login', [LoginController::class, 'authenticate'])->name('login.authenticate');
-    Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
-
 });
+
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+// Dashboard Routes
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware('auth')
+    ->name('dashboard');
