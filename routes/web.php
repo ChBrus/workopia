@@ -7,6 +7,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegisterController;
 // use App\Http\Middleware\LogRequest;
+use App\Http\Controllers\ProfileController;
 
 // Home Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -38,5 +39,11 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 // Dashboard Routes
 Route::get('/dashboard', [DashboardController::class, 'index'])
-    ->middleware('auth')
-    ->name('dashboard');
+    ->name('dashboard')
+    ->middleware('auth');
+
+// Profile
+// Dashboard Routes
+Route::put('/profile', [ProfileController::class, 'update'])
+    ->name('profile.update')
+    ->middleware('auth');
