@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'avatar'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -34,6 +34,6 @@ class User extends Authenticatable
     // Relate to job listing
     public function jobListings(): HasMany
     {
-        return $this->hasMany(JobListing::class);
+        return $this->hasMany(Job::class);
     }
 }
