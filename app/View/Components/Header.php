@@ -4,6 +4,7 @@ namespace App\View\Components;
 
 use Closure;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\Component;
 
 class Header extends Component
@@ -21,6 +22,9 @@ class Header extends Component
      */
     public function render(): View|Closure|string
     {
-        return view('components.header');
+        // Generate the URL for the avatar
+        $avatarUrl = 'https://ui-avatars.com/api/?name=' . urlencode(Auth::user()->name);
+
+        return view('components.header', compact('avatarUrl'));
     }
 }
